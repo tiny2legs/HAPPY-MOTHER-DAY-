@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>💐 For NERINA 💐</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      background: linear-gradient(135deg, #ffd6e8, #fff0f5, #ffe6f0);
+    }
+
+    .title {
+      text-align: center;
+      margin-top: 60px;
+      font-size: 32px;
+      color: #c2185b;
+      text-shadow: 0 0 10px #ff7aa2;
+    }
+
+    .center {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .box {
+      width: 120px;
+      height: 120px;
+      background: #d63384;
+      margin: 40px auto;
+      border-radius: 15px;
+      cursor: pointer;
+      animation: pulse 1.5s infinite;
+      position: relative;
+    }
+
+    .box::after {
+      content: "🎁";
+      font-size: 40px;
+      position: absolute;
+      top: 35px;
+      left: 35px;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    #card {
+      display: none;
+      max-width: 750px;
+      margin: 30px auto;
+      padding: 35px;
+      border-radius: 18px;
+      background: #ff4f93;
+      color: white;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+      line-height: 1.7;
+      font-size: 17px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    h1 {
+      text-align: center;
+      color: white;
+      font-weight: normal;
+    }
+
+    button {
+      display: block;
+      margin: 15px auto;
+      padding: 10px 18px;
+      border: none;
+      background: white;
+      color: #ff4f93;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .flower {
+      position: absolute;
+      font-size: 18px;
+      animation: fall linear infinite;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-20px); }
+      100% { transform: translateY(600px); }
+    }
+
+    .music-btn {
+      background: white;
+      color: #ff4f93;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="title">💐 A Gift For NERINA 💐</div>
+
+<div class="center">
+  <p>Tap to open 🎁</p>
+  <div class="box" onclick="openGift()"></div>
+</div>
+
+<div id="card">
+
+<h1>💖 NERINA 💖</h1>
+
+<p>
+Happy Mother’s Day, NERINA ❤️<br><br>
+
+Thank you for everything you do for me every single day. Your love, care, and strength mean everything to me.<br><br>
+
+Even when life is not easy, you still stay strong and guide me ❤️<br><br>
+
+NERINA, I truly appreciate you 🤍<br><br>
+
+Better days are coming, and I will take care of you one day 🌹
+</p>
+
+<button onclick="speak()">🔊 Read Message</button>
+
+<!-- 🎵 MUSIC -->
+<button class="music-btn" onclick="startMusic()">🎵 Play “Blue”</button>
+
+</div>
+
+<!-- 🎵 Yung Kayo - Blue -->
+<iframe id="music"
+width="0"
+height="0"
+src="https://www.youtube.com/embed/1k9Zg1kZy0Q"
+allow="autoplay">
+</iframe>
+
+<script>
+
+function openGift(){
+  document.querySelector(".center").style.display = "none";
+  document.getElementById("card").style.display = "block";
+  startFlowers();
+}
+
+function speak(){
+  let text = document.querySelector("#card").innerText;
+  let speech = new SpeechSynthesisUtterance(text);
+  speech.rate = 0.9;
+  window.speechSynthesis.speak(speech);
+}
+
+function startMusic(){
+  document.getElementById("music").src += "?autoplay=1";
+}
+
+function startFlowers(){
+  let card = document.getElementById("card");
+
+  setInterval(()=>{
+    let f = document.createElement("div");
+    f.className = "flower";
+    f.innerHTML = "🌸";
+
+    f.style.left = Math.random() * card.offsetWidth + "px";
+    f.style.top = "-20px";
+    f.style.animationDuration = (3 + Math.random()*3) + "s";
+
+    card.appendChild(f);
+
+    setTimeout(()=>f.remove(), 6000);
+  }, 200);
+}
+
+</script>
+
+</body>
+</html>
